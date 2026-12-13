@@ -1,0 +1,1023 @@
+metadata:
+  id: darnit_psf_black
+  type: EvaluationLog
+  gemara-version: v1.6.0
+  date: '2026-12-12T22:24:58Z'
+  description: darnit audit of psf/black, converted from darnit JSON
+  author:
+    id: darnit
+    name: darnit
+    type: Software
+    version: 0.1.1
+  mapping-references:
+  - id: osps-baseline
+    title: Open Source Project Security Baseline
+    version: '2026-02-19'
+target:
+  id: github.com/psf/black
+  name: psf/black
+  type: Software
+result: Failed
+evaluations:
+- name: OSPS-AC-01
+  result: Unknown
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-AC-01
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-AC-01.01
+    description: OSPS-AC-01.01
+    result: Unknown
+    message: 'Platform API call /orgs/psf could not be measured (auth): ''two_factor_requirement_enabled''
+      is visible only to organization owners'
+    applicability:
+    - maturity-1
+    steps:
+    - gh_api
+- name: OSPS-AC-02
+  result: Unknown
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-AC-02
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-AC-02.01
+    description: OSPS-AC-02.01
+    result: Unknown
+    message: 'Platform API call /orgs/psf could not be measured (auth): ''default_repository_permission''
+      is visible only to organization owners'
+    applicability:
+    - maturity-1
+    steps:
+    - gh_api
+- name: OSPS-AC-03
+  result: Failed
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-AC-03
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-AC-03.01
+    description: OSPS-AC-03.01
+    result: Failed
+    message: neither classic branch protection nor any active ruleset provides require_pull_request
+      on branch 'main'
+    applicability:
+    - maturity-1
+    steps:
+    - github_branch_protection
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-AC-03.02
+    description: OSPS-AC-03.02
+    result: Failed
+    message: neither classic branch protection nor any active ruleset provides prevent_deletion
+      on branch 'main'
+    applicability:
+    - maturity-1
+    steps:
+    - github_branch_protection
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-AC-04
+  result: Unknown
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-AC-04
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-AC-04.01
+    description: OSPS-AC-04.01
+    result: Unknown
+    message: 'Platform API call /repos/psf/black/actions/permissions/workflow could
+      not be measured (auth): HTTP 403'
+    applicability:
+    - maturity-2
+    steps:
+    - gh_api
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-AC-04.02
+    description: OSPS-AC-04.02
+    result: Passed
+    message: 'expr holds: !output.json.exists(f, f.ident == "excessive-permissions")'
+    applicability:
+    - maturity-3
+    steps:
+    - exec
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-BR-01
+  result: Needs Review
+  message: 3 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-BR-01
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-BR-01.01
+    description: OSPS-BR-01.01
+    result: Passed
+    message: 'expr holds: !output.json.exists(f, f.ident == "template-injection")'
+    applicability:
+    - maturity-1
+    steps:
+    - exec
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-BR-01.03
+    description: OSPS-BR-01.03
+    result: Needs Review
+    message: Could not automatically verify - manual verification required
+    applicability:
+    - maturity-1
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-BR-01.04
+    description: OSPS-BR-01.04
+    result: Needs Review
+    message: Could not automatically verify - manual verification required
+    applicability:
+    - maturity-3
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-BR-02
+  result: Passed
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-BR-02
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-BR-02.01
+    description: OSPS-BR-02.01
+    result: Passed
+    message: Platform API response for /repos/psf/black/releases?per_page=10 satisfies
+      expr
+    applicability:
+    - maturity-2
+    steps:
+    - gh_api
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-BR-02.02
+    description: OSPS-BR-02.02
+    result: Passed
+    message: Platform API response for /repos/psf/black/releases?per_page=5 satisfies
+      expr
+    applicability:
+    - maturity-3
+    steps:
+    - gh_api
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-BR-03
+  result: Needs Review
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-BR-03
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-BR-03.01
+    description: OSPS-BR-03.01
+    result: Needs Review
+    message: Platform API response for /repos/psf/black satisfies expr (evidence only)
+    applicability:
+    - maturity-1
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-BR-03.02
+    description: OSPS-BR-03.02
+    result: Needs Review
+    message: Pattern matched in 1 result(s) (evidence only)
+    applicability:
+    - maturity-1
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-BR-04
+  result: Needs Review
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-BR-04
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-BR-04.01
+    description: OSPS-BR-04.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-2
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-BR-05
+  result: Needs Review
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-BR-05
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-BR-05.01
+    description: OSPS-BR-05.01
+    result: Needs Review
+    message: Pattern matched in 1 result(s) (evidence only)
+    applicability:
+    - maturity-2
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-BR-06
+  result: Needs Review
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-BR-06
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-BR-06.01
+    description: OSPS-BR-06.01
+    result: Needs Review
+    message: Pattern matched in 2 result(s) (evidence only)
+    applicability:
+    - maturity-2
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-BR-07
+  result: Needs Review
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-BR-07
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-BR-07.01
+    description: OSPS-BR-07.01
+    result: Needs Review
+    message: Pattern not found in any file
+    applicability:
+    - maturity-1
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-BR-07.02
+    description: OSPS-BR-07.02
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-3
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-DO-01
+  result: Needs Review
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-DO-01
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-DO-01.01
+    description: OSPS-DO-01.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-1
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-DO-02
+  result: Needs Review
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-DO-02
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-DO-02.01
+    description: OSPS-DO-02.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-1
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-DO-03
+  result: Failed
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-DO-03
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-DO-03.01
+    description: OSPS-DO-03.01
+    result: Failed
+    message: 'None of the required files found: [''SUPPORT.md'', ''.github/SUPPORT.md'']'
+    applicability:
+    - maturity-3
+    steps:
+    - file_exists
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-DO-03.02
+    description: OSPS-DO-03.02
+    result: Failed
+    message: Pattern not found in any file
+    applicability:
+    - maturity-3
+    steps:
+    - pattern
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-DO-04
+  result: Needs Review
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-DO-04
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-DO-04.01
+    description: OSPS-DO-04.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-3
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-DO-05
+  result: Failed
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-DO-05
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-DO-05.01
+    description: OSPS-DO-05.01
+    result: Failed
+    message: Pattern not found in any file
+    applicability:
+    - maturity-3
+    steps:
+    - pattern
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-DO-06
+  result: Failed
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-DO-06
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-DO-06.01
+    description: OSPS-DO-06.01
+    result: Failed
+    message: Pattern not found in any file
+    applicability:
+    - maturity-2
+    steps:
+    - pattern
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-DO-07
+  result: Needs Review
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-DO-07
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-DO-07.01
+    description: OSPS-DO-07.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-2
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-GV-01
+  result: Failed
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-GV-01
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-GV-01.01
+    description: OSPS-GV-01.01
+    result: Failed
+    message: 'None of the required files found: [''GOVERNANCE.md'', ''MAINTAINERS.md'',
+      ''CODEOWNERS'', ''.github/CODEOWNERS'']'
+    applicability:
+    - maturity-2
+    steps:
+    - file_exists
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-GV-01.02
+    description: OSPS-GV-01.02
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-2
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-GV-02
+  result: Passed
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-GV-02
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-GV-02.01
+    description: OSPS-GV-02.01
+    result: Passed
+    message: Platform API response for /repos/psf/black satisfies expr
+    applicability:
+    - maturity-1
+    steps:
+    - gh_api
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-GV-03
+  result: Needs Review
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-GV-03
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-GV-03.01
+    description: OSPS-GV-03.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-1
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-GV-03.02
+    description: OSPS-GV-03.02
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-2
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-GV-04
+  result: Failed
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-GV-04
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-GV-04.01
+    description: OSPS-GV-04.01
+    result: Failed
+    message: 'None of the required files found: [''CODEOWNERS'', ''.github/CODEOWNERS'',
+      ''docs/CODEOWNERS'']'
+    applicability:
+    - maturity-3
+    steps:
+    - file_exists
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-LE-01
+  result: Needs Review
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-LE-01
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-LE-01.01
+    description: OSPS-LE-01.01
+    result: Needs Review
+    message: Pattern matched in 2 result(s) (evidence only)
+    applicability:
+    - maturity-2
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-LE-02
+  result: Passed
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-LE-02
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-LE-02.01
+    description: OSPS-LE-02.01
+    result: Passed
+    message: Platform API response for /repos/psf/black satisfies expr
+    applicability:
+    - maturity-1
+    steps:
+    - gh_api
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-LE-02.02
+    description: OSPS-LE-02.02
+    result: Passed
+    message: Inferred from OSPS-LE-02.01 (passed)
+    applicability:
+    - maturity-1
+    steps:
+    - inferred_from
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-LE-03
+  result: Passed
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-LE-03
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-LE-03.01
+    description: OSPS-LE-03.01
+    result: Passed
+    message: Pattern matched in 1 result(s)
+    applicability:
+    - maturity-1
+    steps:
+    - regex
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-LE-03.02
+    description: OSPS-LE-03.02
+    result: Passed
+    message: Inferred from OSPS-LE-03.01 (passed)
+    applicability:
+    - maturity-1
+    steps:
+    - inferred_from
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-QA-01
+  result: Passed
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-QA-01
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-QA-01.01
+    description: OSPS-QA-01.01
+    result: Passed
+    message: Platform API response for /repos/psf/black satisfies expr
+    applicability:
+    - maturity-1
+    steps:
+    - gh_api
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-QA-01.02
+    description: OSPS-QA-01.02
+    result: Passed
+    message: Platform API response for /repos/psf/black satisfies expr
+    applicability:
+    - maturity-1
+    steps:
+    - gh_api
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-QA-02
+  result: Needs Review
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-QA-02
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-QA-02.01
+    description: OSPS-QA-02.01
+    result: Passed
+    message: 'Required file found: pyproject.toml'
+    applicability:
+    - maturity-1
+    steps:
+    - file_exists
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-QA-02.02
+    description: OSPS-QA-02.02
+    result: Needs Review
+    message: Pattern not found in any file
+    applicability:
+    - maturity-3
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-QA-03
+  result: Failed
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-QA-03
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-QA-03.01
+    description: OSPS-QA-03.01
+    result: Failed
+    message: neither classic branch protection nor any active ruleset provides require_status_checks
+      on branch 'main'
+    applicability:
+    - maturity-2
+    steps:
+    - github_branch_protection
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-QA-04
+  result: Needs Review
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-QA-04
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-QA-04.01
+    description: OSPS-QA-04.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-1
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-QA-04.02
+    description: OSPS-QA-04.02
+    result: Needs Review
+    message: Pattern matched in 11 result(s) (evidence only)
+    applicability:
+    - maturity-3
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-QA-05
+  result: Passed
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-QA-05
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-QA-05.01
+    description: OSPS-QA-05.01
+    result: Passed
+    message: 'Handler and CEL agree: pass'
+    applicability:
+    - maturity-1
+    steps:
+    - pattern
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-QA-05.02
+    description: OSPS-QA-05.02
+    result: Passed
+    message: 'Handler and CEL agree: pass'
+    applicability:
+    - maturity-1
+    steps:
+    - pattern
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-QA-06
+  result: Needs Review
+  message: 3 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-QA-06
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-QA-06.01
+    description: OSPS-QA-06.01
+    result: Needs Review
+    message: Pattern matched in 13 result(s) (evidence only)
+    applicability:
+    - maturity-2
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-QA-06.02
+    description: OSPS-QA-06.02
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-3
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-QA-06.03
+    description: OSPS-QA-06.03
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-3
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-QA-07
+  result: Failed
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-QA-07
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-QA-07.01
+    description: OSPS-QA-07.01
+    result: Failed
+    message: neither classic branch protection nor any active ruleset provides require_approvals
+      on branch 'main'
+    applicability:
+    - maturity-3
+    steps:
+    - github_branch_protection
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-SA-01
+  result: Needs Review
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-SA-01
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-SA-01.01
+    description: OSPS-SA-01.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-2
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-SA-02
+  result: Needs Review
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-SA-02
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-SA-02.01
+    description: OSPS-SA-02.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-2
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-SA-03
+  result: Failed
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-SA-03
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-SA-03.01
+    description: OSPS-SA-03.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-2
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-SA-03.02
+    description: OSPS-SA-03.02
+    result: Failed
+    message: 'None of the required files found: [''docs/threatmodel/SUMMARY.md'',
+      ''THREAT_MODEL.md'', ''docs/THREAT_MODEL.md'', ''docs/threat-model.md'', ''docs/security/threat-model.md'',
+      ''threatmodel/SUMMARY.md'']'
+    applicability:
+    - maturity-3
+    steps:
+    - file_exists
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-VM-01
+  result: Needs Review
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-VM-01
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-VM-01.01
+    description: OSPS-VM-01.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-2
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-VM-02
+  result: Needs Review
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-VM-02
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-VM-02.01
+    description: OSPS-VM-02.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-1
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-VM-03
+  result: Needs Review
+  message: 1 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-VM-03
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-VM-03.01
+    description: OSPS-VM-03.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-2
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-VM-04
+  result: Needs Review
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-VM-04
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-VM-04.01
+    description: OSPS-VM-04.01
+    result: Passed
+    message: Platform API response for /repos/psf/black/security-advisories?state=published&per_page=1
+      satisfies expr
+    applicability:
+    - maturity-2
+    steps:
+    - gh_api
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-VM-04.02
+    description: OSPS-VM-04.02
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-3
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-VM-05
+  result: Needs Review
+  message: 3 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-VM-05
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-VM-05.01
+    description: OSPS-VM-05.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-3
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-VM-05.02
+    description: OSPS-VM-05.02
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-3
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-VM-05.03
+    description: OSPS-VM-05.03
+    result: Needs Review
+    message: Pattern matched in 1 result(s) (evidence only)
+    applicability:
+    - maturity-3
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+- name: OSPS-VM-06
+  result: Needs Review
+  message: 2 assessment requirement(s)
+  control:
+    reference-id: osps-baseline
+    entry-id: OSPS-VM-06
+  assessment-logs:
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-VM-06.01
+    description: OSPS-VM-06.01
+    result: Needs Review
+    message: LLM consultation required
+    applicability:
+    - maturity-3
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'
+  - requirement:
+      reference-id: osps-baseline
+      entry-id: OSPS-VM-06.02
+    description: OSPS-VM-06.02
+    result: Needs Review
+    message: Pattern not found in any file
+    applicability:
+    - maturity-3
+    steps:
+    - none
+    start: '2026-12-12T22:24:58Z'

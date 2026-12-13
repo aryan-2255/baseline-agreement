@@ -1,0 +1,54 @@
+loglevel: info
+write-directory: OUT_DIR
+write: true
+output: yaml
+policy:
+  catalogs:
+    - CATALOG
+  applicability:
+    - maturity-1
+    - maturity-2
+    - maturity-3
+services:
+  psf__requests:
+    plugin: github-repo
+    vars: {owner: psf, repo: requests, token: <token>}
+  pallets__flask:
+    plugin: github-repo
+    vars: {owner: pallets, repo: flask, token: <token>}
+  encode__httpx:
+    plugin: github-repo
+    vars: {owner: encode, repo: httpx, token: <token>}
+  psf__black:
+    plugin: github-repo
+    vars: {owner: psf, repo: black, token: <token>}
+  pytest-dev__pytest:
+    plugin: github-repo
+    vars: {owner: pytest-dev, repo: pytest, token: <token>}
+  pydantic__pydantic:
+    plugin: github-repo
+    vars: {owner: pydantic, repo: pydantic, token: <token>}
+  expressjs__express:
+    plugin: github-repo
+    vars: {owner: expressjs, repo: express, token: <token>}
+  axios__axios:
+    plugin: github-repo
+    vars: {owner: axios, repo: axios, token: <token>}
+  fastify__fastify:
+    plugin: github-repo
+    vars: {owner: fastify, repo: fastify, token: <token>}
+  pinojs__pino:
+    plugin: github-repo
+    vars: {owner: pinojs, repo: pino, token: <token>}
+  yargs__yargs:
+    plugin: github-repo
+    vars: {owner: yargs, repo: yargs, token: <token>}
+  remy__nodemon:
+    plugin: github-repo
+    vars: {owner: remy, repo: nodemon, token: <token>}
+  celery__celery:
+    plugin: github-repo
+    vars: {owner: celery, repo: celery, token: <token>}
+  scrapy__scrapy:
+    plugin: github-repo
+    vars: {owner: scrapy, repo: scrapy, token: <token>}

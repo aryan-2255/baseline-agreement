@@ -68,8 +68,10 @@ def convert(path):
             "type": "EvaluationLog",
             "gemara-version": "v1.6.0",
             "date": when,
-            "description": f"darnit audit of {owner}/{repo}, converted from darnit JSON",
-            "author": {"id": "darnit", "name": "darnit", "type": "Software", "version": "0.1.1"},
+            "description": f"darnit 0.1.1 audit of {owner}/{repo}, converted from darnit JSON by darnit_to_gemara.py",
+            # The converter wrote this log, so it is the author (gemara#476); darnit is named in the description.
+            "author": {"id": "aryan-2255/baseline-agreement", "name": "darnit_to_gemara.py", "type": "Software",
+                       "uri": "https://github.com/aryan-2255/baseline-agreement"},
             "mapping-references": [CATALOG],
         },
         "target": {"id": f"github.com/{owner}/{repo}", "name": f"{owner}/{repo}", "type": "Software"},

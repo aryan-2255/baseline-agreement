@@ -3,12 +3,13 @@ metadata:
   type: EvaluationLog
   gemara-version: v1.6.0
   date: '2026-12-12T22:24:26Z'
-  description: darnit audit of pallets/flask, converted from darnit JSON
+  description: darnit 0.1.1 audit of pallets/flask, converted from darnit JSON by
+    darnit_to_gemara.py
   author:
-    id: darnit
-    name: darnit
+    id: aryan-2255/baseline-agreement
+    name: darnit_to_gemara.py
     type: Software
-    version: 0.1.1
+    uri: https://github.com/aryan-2255/baseline-agreement
   mapping-references:
   - id: osps-baseline
     title: Open Source Project Security Baseline

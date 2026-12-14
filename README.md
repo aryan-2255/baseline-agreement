@@ -45,6 +45,14 @@ Details for every row are in [FINDINGS.md](FINDINGS.md).
 - All 31 opposite results are on Darnit's side backed by dispositive evidence. So the two tools do not disagree because Darnit guessed; they disagree because they check different things for the same requirement. Day 7 of Advent of Gemara makes the same point with two elves who read one requirement two ways.
 - 289 results are pending because Darnit prepared a question for an LLM but this run had none attached. The evidence entry now says so, instead of the log just saying "Needs Review".
 
+## Branch protection FAILs and darnit#993
+
+Darnit gave 41 FAILs on the four branch protection controls (OSPS-AC-03.01, AC-03.02, QA-03.01, QA-07.01), and every one rests on a 404 from `/branches/<b>/protection`, which GitHub only shows to admins. [darnit#993](https://github.com/darnitdevorg/darnit/issues/993) reported this, and [PR #994](https://github.com/darnitdevorg/darnit/pull/994) falls back to the `protected` field of `/branches/<b>`, which needs no admin access. I checked all 41 against that endpoint (`scripts/branch_protection_check.py`, [results/branch-protection.md](results/branch-protection.md)):
+
+- 25 are on branches where classic protection is on (`protection.enabled: true`), so a non-admin cannot know the settings. These should be WARN, as #993 says.
+- 12 are on branches with no protection at all (`protected: false`). FAIL is right, and #994 keeps it.
+- 4 (pallets/flask and fastify/fastify) are on branches protected only by rulesets that lack the rule. FAIL is right here too, but `protected` is true, so #994 would turn them into WARN. The same response has `protection.enabled: false`, which in these 14 repos is false exactly when classic protection is off, so it could keep these 4 as FAIL.
+
 ## What was compared
 
 - **Repositories (14):** psf/requests, pallets/flask, encode/httpx, psf/black, pytest-dev/pytest, pydantic/pydantic, expressjs/express, axios/axios, fastify/fastify, pinojs/pino, yargs/yargs, remy/nodemon, celery/celery, scrapy/scrapy. Scanned on 13 Dec 2026.

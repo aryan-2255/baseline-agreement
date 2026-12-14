@@ -39,6 +39,12 @@ Details for every row are in [FINDINGS.md](FINDINGS.md).
 - Privateer gave exactly the same results with the 2026-02 catalog and the 2026-08 catalog (896 results, 0 different), even though 27 requirement texts changed between them. The checks are tied to requirement ids, not to the text.
 - Darnit did not recognize BSD and ISC license texts for OSPS-LE-03.01. Reported in [darnit#1109](https://github.com/darnitdevorg/darnit/issues/1109), fix in [#1110](https://github.com/darnitdevorg/darnit/pull/1110).
 
+## What the new fields showed
+
+- All 371 results where Darnit decided (Passed or Failed) rest on dispositive evidence. The 498 suggestive ones all stay undecided, which is what RFC-0001 says should happen.
+- All 31 opposite results are on Darnit's side backed by dispositive evidence. So the two tools do not disagree because Darnit guessed; they disagree because they check different things for the same requirement. Day 7 of Advent of Gemara makes the same point with two elves who read one requirement two ways.
+- 289 results are pending because Darnit prepared a question for an LLM but this run had none attached. The evidence entry now says so, instead of the log just saying "Needs Review".
+
 ## What was compared
 
 - **Repositories (14):** psf/requests, pallets/flask, encode/httpx, psf/black, pytest-dev/pytest, pydantic/pydantic, expressjs/express, axios/axios, fastify/fastify, pinojs/pino, yargs/yargs, remy/nodemon, celery/celery, scrapy/scrapy. Scanned on 13 Dec 2026.
@@ -46,7 +52,13 @@ Details for every row are in [FINDINGS.md](FINDINGS.md).
 - **Darnit:** main at `32262852` (0.1.1), Baseline 2026-02-19, deterministic checks only, no LLM.
 - **Result mapping for Darnit:** PASS to Passed, FAIL to Failed, WARN and PENDING to Needs Review, N/A to Not Applicable, ERROR to Unknown. A control takes the worst result of its requirements.
 
-All 14 converted Darnit logs pass `cue vet -c -d '#EvaluationLog' github.com/gemaraproj/gemara@v1.6.0`.
+Each converted Darnit log also says where its results came from, following the Privateer log in day 12 of [Advent of Gemara](https://revanite.io/guides/advent-of-gemara):
+
+- `mapping-references` names Darnit with its version and the Darnit JSON report the log was made from, next to the Baseline catalog.
+- Every assessment log has an `evidence` entry that points into that report (`/results/<n>/evidence`) with the report's sha256 `digest`, so anyone can check the log against the raw data.
+- Every assessment log has a `confidence-level` taken from Darnit's evidence authority (RFC-0001): dispositive is High, suggestive is Medium, asserted would be Low. This mapping is my choice, not something either project defines.
+
+All 14 converted Darnit logs pass `cue vet -c -d '#EvaluationLog' github.com/gemaraproj/gemara@v1.6.0`, and a log with a wrongly formatted digest fails, so the new fields are really checked.
 
 ## Run it yourself
 

@@ -13,6 +13,14 @@ metadata:
   - id: osps-baseline
     title: Open Source Project Security Baseline
     version: '2026-02-19'
+  - id: darnit
+    title: Darnit
+    version: 0.1.1
+    url: https://github.com/darnitdevorg/darnit
+  - id: darnit-report
+    title: darnit audit JSON for encode/httpx
+    version: 0.1.1
+    url: https://github.com/aryan-2255/baseline-agreement/blob/main/data/darnit/encode__httpx.json
 target:
   id: github.com/encode/httpx
   name: encode/httpx
@@ -37,6 +45,16 @@ evaluations:
     - maturity-1
     steps:
     - gh_api
+    confidence-level: High
+    evidence:
+    - id: OSPS-AC-01.01-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/0/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub API response for /orgs/encode
 - name: OSPS-AC-02
   result: Unknown
   message: 1 assessment requirement(s)
@@ -55,6 +73,16 @@ evaluations:
     - maturity-1
     steps:
     - gh_api
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-AC-02.01-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/1/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub API response for /orgs/encode
 - name: OSPS-AC-03
   result: Failed
   message: 2 assessment requirement(s)
@@ -74,6 +102,16 @@ evaluations:
     steps:
     - github_branch_protection
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-AC-03.01-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/2/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub branch protection and rulesets
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-AC-03.02
@@ -86,6 +124,16 @@ evaluations:
     steps:
     - github_branch_protection
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-AC-03.02-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/3/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub branch protection and rulesets
 - name: OSPS-AC-04
   result: Failed
   message: 2 assessment requirement(s)
@@ -104,6 +152,16 @@ evaluations:
     - maturity-2
     steps:
     - gh_api
+    confidence-level: High
+    evidence:
+    - id: OSPS-AC-04.01-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/32/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub API response for /repos/encode/httpx/actions/permissions/workflow
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-AC-04.02
@@ -115,6 +173,16 @@ evaluations:
     steps:
     - exec
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-AC-04.02-darnit-evidence
+      type: scanner-result
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/41/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: darnit result
 - name: OSPS-BR-01
   result: Needs Review
   message: 3 assessment requirement(s)
@@ -133,6 +201,16 @@ evaluations:
     steps:
     - exec
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-BR-01.01-darnit-evidence
+      type: scanner-result
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/4/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: darnit result
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-BR-01.03
@@ -144,6 +222,16 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-BR-01.03-darnit-evidence
+      type: scanner-result
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/5/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: darnit result
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-BR-01.04
@@ -155,6 +243,16 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-BR-01.04-darnit-evidence
+      type: scanner-result
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/6/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: darnit result
 - name: OSPS-BR-02
   result: Needs Review
   message: 2 assessment requirement(s)
@@ -174,6 +272,16 @@ evaluations:
     steps:
     - gh_api
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-BR-02.01-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/10/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub API response for /repos/encode/httpx/releases?per_page=10
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-BR-02.02
@@ -186,6 +294,16 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-BR-02.02-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/42/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub API response for /repos/encode/httpx/releases?per_page=5
 - name: OSPS-BR-03
   result: Needs Review
   message: 2 assessment requirement(s)
@@ -205,6 +323,16 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-BR-03.01-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/7/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub API response for /repos/encode/httpx
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-BR-03.02
@@ -216,6 +344,16 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-BR-03.02-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/8/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 1 file(s) checked
 - name: OSPS-BR-04
   result: Needs Review
   message: 1 assessment requirement(s)
@@ -234,6 +372,18 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-BR-04.01-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/11/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub API response for /repos/encode/httpx/releases?per_page=5;
+        darnit prepared a question for an LLM but did not ask one, so the result is
+        pending
 - name: OSPS-BR-05
   result: Needs Review
   message: 1 assessment requirement(s)
@@ -252,6 +402,16 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-BR-05.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/12/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 1 file(s) checked
 - name: OSPS-BR-06
   result: Needs Review
   message: 1 assessment requirement(s)
@@ -270,6 +430,16 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-BR-06.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/13/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 3 file(s) checked
 - name: OSPS-BR-07
   result: Needs Review
   message: 2 assessment requirement(s)
@@ -288,6 +458,16 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-BR-07.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/9/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 1 file(s) checked
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-BR-07.02
@@ -299,6 +479,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-BR-07.02-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/43/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 8 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
 - name: OSPS-DO-01
   result: Needs Review
   message: 1 assessment requirement(s)
@@ -317,6 +508,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-DO-01.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/14/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 1 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
 - name: OSPS-DO-02
   result: Needs Review
   message: 1 assessment requirement(s)
@@ -335,6 +537,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-DO-02.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/15/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 1 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
 - name: OSPS-DO-03
   result: Failed
   message: 2 assessment requirement(s)
@@ -353,6 +566,16 @@ evaluations:
     steps:
     - file_exists
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-DO-03.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/55/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 2 file(s) checked
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-DO-03.02
@@ -364,6 +587,16 @@ evaluations:
     steps:
     - pattern
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-DO-03.02-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/56/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 2 file(s) checked
 - name: OSPS-DO-04
   result: Failed
   message: 1 assessment requirement(s)
@@ -382,6 +615,16 @@ evaluations:
     steps:
     - pattern
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-DO-04.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/57/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 1 file(s) checked
 - name: OSPS-DO-05
   result: Needs Review
   message: 1 assessment requirement(s)
@@ -400,6 +643,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-DO-05.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/58/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 2 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
 - name: OSPS-DO-06
   result: Failed
   message: 1 assessment requirement(s)
@@ -418,6 +672,16 @@ evaluations:
     steps:
     - pattern
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-DO-06.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/16/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 2 file(s) checked
 - name: OSPS-DO-07
   result: Needs Review
   message: 1 assessment requirement(s)
@@ -436,6 +700,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-DO-07.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/17/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 1 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
 - name: OSPS-GV-01
   result: Failed
   message: 2 assessment requirement(s)
@@ -455,6 +730,16 @@ evaluations:
     steps:
     - file_exists
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-GV-01.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/33/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 4 file(s) checked
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-GV-01.02
@@ -466,6 +751,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-GV-01.02-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/34/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 3 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
 - name: OSPS-GV-02
   result: Passed
   message: 1 assessment requirement(s)
@@ -484,6 +780,16 @@ evaluations:
     steps:
     - gh_api
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-GV-02.01-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/18/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub API response for /repos/encode/httpx
 - name: OSPS-GV-03
   result: Needs Review
   message: 2 assessment requirement(s)
@@ -502,6 +808,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-GV-03.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/19/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 1 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-GV-03.02
@@ -513,6 +830,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-GV-03.02-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/35/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 1 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
 - name: OSPS-GV-04
   result: Failed
   message: 1 assessment requirement(s)
@@ -532,6 +860,16 @@ evaluations:
     steps:
     - file_exists
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-GV-04.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/59/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 3 file(s) checked
 - name: OSPS-LE-01
   result: Needs Review
   message: 1 assessment requirement(s)
@@ -550,6 +888,16 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-LE-01.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/20/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 1 file(s) checked
 - name: OSPS-LE-02
   result: Passed
   message: 2 assessment requirement(s)
@@ -568,6 +916,16 @@ evaluations:
     steps:
     - gh_api
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-LE-02.01-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/21/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub API response for /repos/encode/httpx
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-LE-02.02
@@ -579,6 +937,16 @@ evaluations:
     steps:
     - inferred_from
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-LE-02.02-darnit-evidence
+      type: scanner-result
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/22/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: darnit result
 - name: OSPS-LE-03
   result: Needs Review
   message: 2 assessment requirement(s)
@@ -597,6 +965,16 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-LE-03.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/23/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 1 file(s) checked
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-LE-03.02
@@ -608,6 +986,16 @@ evaluations:
     steps:
     - gh_api
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-LE-03.02-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/24/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub API response for /repos/encode/httpx/license
 - name: OSPS-QA-01
   result: Passed
   message: 2 assessment requirement(s)
@@ -626,6 +1014,16 @@ evaluations:
     steps:
     - gh_api
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-QA-01.01-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/25/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub API response for /repos/encode/httpx
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-QA-01.02
@@ -637,6 +1035,16 @@ evaluations:
     steps:
     - gh_api
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-QA-01.02-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/26/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub API response for /repos/encode/httpx
 - name: OSPS-QA-02
   result: Needs Review
   message: 2 assessment requirement(s)
@@ -655,6 +1063,16 @@ evaluations:
     steps:
     - file_exists
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-QA-02.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/27/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 8 file(s) checked
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-QA-02.02
@@ -666,6 +1084,16 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-QA-02.02-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/44/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 2 file(s) checked
 - name: OSPS-QA-03
   result: Failed
   message: 1 assessment requirement(s)
@@ -685,6 +1113,16 @@ evaluations:
     steps:
     - github_branch_protection
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-QA-03.01-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/36/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub branch protection and rulesets
 - name: OSPS-QA-04
   result: Needs Review
   message: 2 assessment requirement(s)
@@ -703,6 +1141,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-QA-04.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/28/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 24 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-QA-04.02
@@ -714,6 +1163,16 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-QA-04.02-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/45/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 2 file(s) checked
 - name: OSPS-QA-05
   result: Passed
   message: 2 assessment requirement(s)
@@ -732,6 +1191,16 @@ evaluations:
     steps:
     - pattern
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-QA-05.01-darnit-evidence
+      type: scanner-result
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/29/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: darnit result
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-QA-05.02
@@ -743,6 +1212,16 @@ evaluations:
     steps:
     - pattern
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-QA-05.02-darnit-evidence
+      type: scanner-result
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/30/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: darnit result
 - name: OSPS-QA-06
   result: Needs Review
   message: 3 assessment requirement(s)
@@ -761,6 +1240,16 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-QA-06.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/37/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 2 file(s) checked
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-QA-06.02
@@ -772,6 +1261,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-QA-06.02-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/47/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 2 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-QA-06.03
@@ -783,6 +1283,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-QA-06.03-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/48/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 2 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
 - name: OSPS-QA-07
   result: Failed
   message: 1 assessment requirement(s)
@@ -802,6 +1313,16 @@ evaluations:
     steps:
     - github_branch_protection
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-QA-07.01-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/46/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub branch protection and rulesets
 - name: OSPS-SA-01
   result: Needs Review
   message: 1 assessment requirement(s)
@@ -820,6 +1341,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-SA-01.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/60/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 1 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
 - name: OSPS-SA-02
   result: Needs Review
   message: 1 assessment requirement(s)
@@ -838,6 +1370,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-SA-02.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/61/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 2 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
 - name: OSPS-SA-03
   result: Failed
   message: 2 assessment requirement(s)
@@ -856,6 +1399,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-SA-03.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/62/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 8 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-SA-03.02
@@ -869,6 +1423,16 @@ evaluations:
     steps:
     - file_exists
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-SA-03.02-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/63/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 6 file(s) checked
 - name: OSPS-VM-01
   result: Needs Review
   message: 1 assessment requirement(s)
@@ -887,6 +1451,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-VM-01.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/38/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 6 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
 - name: OSPS-VM-02
   result: Failed
   message: 1 assessment requirement(s)
@@ -906,6 +1481,16 @@ evaluations:
     steps:
     - file_exists
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-VM-02.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/31/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 6 file(s) checked
 - name: OSPS-VM-03
   result: Passed
   message: 1 assessment requirement(s)
@@ -925,6 +1510,16 @@ evaluations:
     steps:
     - gh_api
     start: '2026-12-12T22:24:42Z'
+    confidence-level: High
+    evidence:
+    - id: OSPS-VM-03.01-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/39/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub API response for /repos/encode/httpx/private-vulnerability-reporting
 - name: OSPS-VM-04
   result: Needs Review
   message: 2 assessment requirement(s)
@@ -943,6 +1538,18 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-VM-04.01-darnit-evidence
+      type: platform-api-response
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/40/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: GitHub API response for /repos/encode/httpx/security-advisories?state=published&per_page=1;
+        darnit prepared a question for an LLM but did not ask one, so the result is
+        pending
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-VM-04.02
@@ -954,6 +1561,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-VM-04.02-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/49/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 7 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
 - name: OSPS-VM-05
   result: Needs Review
   message: 3 assessment requirement(s)
@@ -972,6 +1590,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-VM-05.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/50/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 7 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-VM-05.02
@@ -983,6 +1612,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-VM-05.02-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/51/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 2 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-VM-05.03
@@ -994,6 +1634,16 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-VM-05.03-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/52/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 1 file(s) checked
 - name: OSPS-VM-06
   result: Needs Review
   message: 2 assessment requirement(s)
@@ -1012,6 +1662,17 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-VM-06.01-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/53/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 7 file(s) checked; darnit prepared a question for an LLM but did
+        not ask one, so the result is pending
   - requirement:
       reference-id: osps-baseline
       entry-id: OSPS-VM-06.02
@@ -1023,3 +1684,13 @@ evaluations:
     steps:
     - none
     start: '2026-12-12T22:24:42Z'
+    confidence-level: Medium
+    evidence:
+    - id: OSPS-VM-06.02-darnit-evidence
+      type: repository-files
+      collected-at: '2026-12-12T22:24:42Z'
+      source:
+        reference-id: darnit-report
+        coordinate: /results/54/evidence
+        digest: sha256:74ada7bbe6dac828dd12c3016c5f2259c719d346c9560557266887c8f02f75a5
+      description: 2 file(s) checked
